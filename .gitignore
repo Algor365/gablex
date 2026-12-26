@@ -1,0 +1,8 @@
+.calendar-url
+.venv/
+.vscode/
+__pycache__/
+*.sqlite*
+*.zip
+/*.jpg
+public/agenda.tmp

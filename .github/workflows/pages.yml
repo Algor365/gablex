@@ -1,0 +1,41 @@
+name: Gablex Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python agenda.py
+        env:
+          CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
+      - id: check
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || ! curl -fsS https://algor365.github.io/gablex/agenda.json | cmp -s - public/agenda.json; then
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.changed == 'yes' 
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        if: steps.check.outputs.changed == 'yes'

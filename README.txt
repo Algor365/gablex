@@ -1,0 +1,2 @@
+Execute python3 -m venv .venv, depois .venv/bin/pip install -r requirements.txt e .venv/bin/python server.py e abra http://localhost:8765. Em public/app.js edite clips. Use jogo, título e ID do Short, com capa ID.jpg em public. Confira as permissões das imagens em fontes.txt antes de publicar.
+Para a agenda, configure CALENDAR_URL com a URL pública iCal. No GitHub Pages a votação é uma demonstração local.
