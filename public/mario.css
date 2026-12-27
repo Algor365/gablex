@@ -217,7 +217,7 @@ body:before,body:after{width:5%;background-size:min(6vw,36px) auto;opacity:.22}
 .hunt,.hunt-slide{background-color:#140f11;color:#fff3dd}
 .hunt-slide .tag{color:#ffbf93}
 .hunt-slide h1{font:normal clamp(34px,4.2vw,66px)/1.08 Georgia,serif;letter-spacing:-.04em;text-shadow:0 2px 8px #000}
-.hunt h2:before,.stage:has(.hunt-slide) .swordsman{display:none}
+.hunt h2:before{display:none}
 .hunt .btn{background:#7030cf;box-shadow:0 4px #411c77}
 .hunt a:hover .btn{background:#57239e}
 .hunt-slide:after{background:linear-gradient(90deg,#140f11 25%,transparent 66%),linear-gradient(0deg,#100b10aa,transparent 40%)}
@@ -227,7 +227,6 @@ body:before,body:after{width:5%;background-size:min(6vw,36px) auto;opacity:.22}
  .hunt-slide h1{font-size:8vw}
  .hunt-slide:after{background:linear-gradient(0deg,#140f11 42%,transparent 70%)}
 }
-.stage .hunt-slide .controls{right:4%}
 .hunt{border-radius:20px;box-shadow:0 7px #501f75;background:linear-gradient(110deg,#14131f,#32194c)}
 .hunt a{display:grid;grid-template-columns:56% 1fr;border-radius:inherit;overflow:hidden}
 .hunt img{width:100%;height:auto;align-self:center}
