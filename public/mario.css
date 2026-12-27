@@ -227,24 +227,7 @@ body:before,body:after{width:5%;background-size:min(6vw,36px) auto;opacity:.22}
  .hunt-slide h1{font-size:8vw}
  .hunt-slide:after{background:linear-gradient(0deg,#140f11 42%,transparent 70%)}
 }
-.hunters{position:absolute;right:0;bottom:0;width:60%;height:100%;pointer-events:none;overflow:hidden}
-.hero .hunters{display:none}
-.hunt-slide .hunters{display:block;z-index:-1}
-.hunters:before,.hunters:after{content:"";position:absolute;inset:0 0 0 auto;width:60%;background:center top/100% auto no-repeat;filter:drop-shadow(0 0 5px #ffad6a88)}
-.hunters:before{right:40%;background-image:url(hunter-a.png)}
-.hunters:after{background-image:url(hunter-b.png)}
-.hunt-slide:after{background:linear-gradient(90deg,#140f11 25%,transparent 55%),linear-gradient(0deg,#100b10c9,transparent 32%)}
 .stage .hunt-slide .controls{right:4%}
-@media(max-width:650px){
- .hunters,.hunt-slide .hunters{width:100%;height:auto;aspect-ratio:1.85;top:0;mask-image:linear-gradient(black 72%,transparent)}
- .hunt-slide .hunters{height:58%;aspect-ratio:auto}
- .hunt-slide .hunters:before,.hunt-slide .hunters:after{background-size:auto max(110%,72vw)}
- .hunt-slide:after{background:linear-gradient(0deg,#140f11 43%,transparent 60%)}
-}
-@media(min-width:651px) and (max-width:950px){
- .hunt-slide .hunters{height:82%;bottom:9%;mask-image:linear-gradient(black 76%,transparent)}
- .hunt-slide .hunters:before,.hunt-slide .hunters:after{background-size:auto 106%}
-}
 .hunt{border-radius:20px;box-shadow:0 7px #501f75;background:linear-gradient(110deg,#14131f,#32194c)}
 .hunt a{display:grid;grid-template-columns:56% 1fr;border-radius:inherit;overflow:hidden}
 .hunt img{width:100%;height:auto;align-self:center}
