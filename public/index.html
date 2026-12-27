@@ -9,11 +9,16 @@ section{margin:44px 0 58px}h2{display:flex;align-items:center;gap:13px}h2:before
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style><link rel="stylesheet" href="mario.css"></head><body>
 <header><a class="brand" href="#"><img src="dupla.png" alt="Gabriel e Alex"><span>GAB<span>LEX</span></span></a><nav><a href="#">Início</a><a href="#cortes">Cortes</a><a href="#agenda">Cronograma</a><a href="#votar">Votação</a></nav><a class="btn" href="#votar"><svg viewBox="0 0 24 24"><path d="M4 20v-8m8 8V4m8 16V9"/></svg>Votar agora</a></header>
-<main><div class="stage"><div class="hero"><picture><source media="(max-width:650px)" id="portrait"><img id="cover" alt=""></picture><div class="sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
+<main><div class="stage"><div class="hero"><picture><source media="(max-width:650px)" id="portrait"><img id="cover" alt=""></picture><span class="hunters" aria-hidden="true"></span><div class="sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
 <small class="tag"><svg viewBox="0 0 24 24"><path d="M6 5h12q3 0 4 12 0 5-6-1H8q-6 6-6 1Q3 5 6 5M6 10h4M8 8v4m7-2h.1M18 9h.1"/></svg>Gabriel &amp; Alex</small>
-<h1></h1><p id="sub"></p><a class="btn" href="#cortes"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l14-8z"/></svg>Ver cortes</a><div class="channel"><a href="https://www.youtube.com/@Gablexx" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.tiktok.com/@gablex_alex" target="_blank" rel="noopener">TikTok ↗</a></div>
+<h1></h1><p id="sub"></p><a class="btn" href="#cortes"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l14-8z"/></svg>Ver cortes</a><div class="channel"><a href="https://www.youtube.com/@Gablexx" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.tiktok.com/@gablex_alex" target="_blank" rel="noopener">TikTok ↗</a><a href="https://www.twitch.tv/gablex_play" target="_blank" rel="noopener">Twitch ↗</a></div>
 <div class="controls"><div class="dots"></div><button class="circle" aria-label="Anterior" onclick="show(n+4)">❮</button><button class="circle" aria-label="Próximo" onclick="show(n+1)">❯</button></div></div>
-<img class="swordsman" src="master-sword.png" alt="Integrante do Gablex de boné verde com a Master Sword de Zelda"></div><section id="cortes"><button class="jump" aria-label="Repetir salto e quebrar o bloco"><span class="brick"><i></i><i></i><i></i><i></i></span><img src="salto.png" alt=""></button><div class="row"><h2>Cortes das lives</h2><a class="more" href="https://www.youtube.com/@Gablexx/shorts" target="_blank" rel="noopener">Todos os Shorts ↗</a></div><div class="grid"></div></section>
+<img class="swordsman" src="master-sword.png" alt="Integrante do Gablex de boné verde com a Master Sword de Zelda"></div><section id="cortes"><button class="jump" aria-label="Repetir salto e quebrar o bloco"><span class="brick"><i></i><i></i><i></i><i></i></span><img src="salto.png" alt=""></button><div class="row"><h2>Cortes das lives</h2><a class="more" href="https://www.youtube.com/@Gablexx/shorts" target="_blank" rel="noopener">Todos os Shorts ↗</a></div><div class="short-window"><div class="grid" id="shorts"></div></div>
+<div class="short-controls">
+<button class="prev-short" aria-label="Short anterior" aria-controls="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button class="next-short" aria-label="Próximo Short" aria-controls="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+<span class="short-status" aria-live="polite"></span></section>
 <section class="social" aria-label="TikTok do Gablex">
 <div class="social-row"><div class="tt-copy">
 <div class="tt-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3h5a7 7 0 0 0 7 7v5a12 12 0 0 1-7-2.3V22a9.5 9.5 0 1 1-11-9.4v5.2A4.4 4.4 0 1 0 18 22Z"/></svg>TikTok</div>
@@ -25,8 +30,17 @@ section{margin:44px 0 58px}h2{display:flex;align-items:center;gap:13px}h2:before
 <a href="https://www.tiktok.com/@gablex_alex/video/7717017922455096583" target="_blank" rel="noopener"><img src="tt7.png" alt="" loading="lazy"><span aria-hidden="true">▶</span><b>Donkey Kong Country ↗</b></a>
 </div></div>
 <div id="feed" hidden><p>Se a prévia não abrir, <a href="https://www.tiktok.com/@gablex_alex" target="_blank" rel="noopener">acesse o TikTok ↗</a></p></div></section>
+<section id="twitch" class="hunt" aria-label="Gablex na Twitch">
+<a href="https://www.twitch.tv/gablex_play" target="_blank" rel="noopener">
+<img src="twitch-red.png" width="1672" height="940" loading="lazy" alt="Gabriel e Alex em uma caçada nas ruas de Yharnam">
+<div class="hunt-caption"><h2>Não percam nossas caçadas na <strong>Twitch</strong> também!</h2>
+<span class="btn">Gablex_Play ↗</span></div></a>
+</section>
 <div class="columns"><section class="panel" id="agenda"><h2>Cronograma</h2><p>Próximas lives · Horário de Brasília</p>
 <div id="lives">Carregando programação…</div></section>
 <section class="panel" id="votar"><div class="hosts" aria-hidden="true"><i></i><i></i></div><h2>Qual o próximo game?</h2><p id="status" aria-live="polite"></p><div id="options"></div></section></div>
 <footer>GABLEX &nbsp; / &nbsp; <a href="#">Voltar ao topo ↑</a></footer></main>
+<dialog id="short-player" aria-labelledby="short-title">
+<div class="row"><b id="short-title"></b><button aria-label="Fechar vídeo" autofocus>×</button></div>
+</dialog>
 <script src="app.js"></script></body></html>

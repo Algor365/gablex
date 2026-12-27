@@ -6,6 +6,7 @@ let n=0
 function show(i){
  n=i%5
  document.querySelector('.hero').classList.toggle('intro',n===1)
+ $(".hero").classList.toggle('hunt-slide',n===2)
  const art=n===1?'dupla.png':n+'.jpg'
  $('#portrait').srcset=n?art:'mobile.jpg'
  $('#cover').src=art
@@ -22,11 +23,53 @@ const clips=[
  ['Mario • GameCube','Curiosidades','HPWUDlv76B0'],
  ['Bayonetta','Cabelo','DumFGdHtI0c'],
  ['Fatal Frame 2','Sustinho','r6_NdUot8gw'],
- ['Splatoon Raiders','KLB','rLSYdFURL2I']
+ ['Splatoon Raiders','KLB','rLSYdFURL2I'],
+ ['Unboxing','Presente do Agnaldo','nluNvG3OzgY'],
+ ['Gablex','Barata voadora','Kb3MdM5-2-I'],
+ ['GTA 6','Vem jogar com a gente!','9uup5iPNod0']
 ]
 for(const [game,title,id] of clips){
- $('.grid').innerHTML+=`<a class="clip" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener"><div class="thumb"><img alt="" src="${id}.jpg"><span>▶ Short</span></div><small>${game}</small><b>${title} ↗</b></a>`
+ $('.grid').innerHTML+=`<a class="clip" aria-haspopup="dialog" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener"><div class="thumb"><img alt="" src="${id}.jpg"><span>▶ Short</span></div><small>${game}</small><b>${title}</b></a>`
 }
+const shorts=$('#shorts')
+const player=$('#short-player')
+shorts.onclick=event=>{
+ const clip=event.target.closest('.clip')
+ if(!clip || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return
+ event.preventDefault()
+ const frame=document.createElement('iframe')
+ frame.title=$('#short-title').textContent=clip.querySelector('b').textContent
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.src='https://www.youtube-nocookie.com/embed/'+clip.pathname.split('/').pop()+'?autoplay=1&playsinline=1'
+ player.append(frame)
+ player.showModal()
+}
+player.querySelector('button').onclick=()=>player.close()
+player.onclick=event=>{if(event.target===player)player.close()}
+player.onclose=()=>player.querySelector('iframe')?.remove()
+function updateShorts(){
+ const visible=matchMedia('(max-width:800px)').matches?2:4
+ Array.from(shorts.children).forEach((card,i)=>card.inert=i>=visible)
+}
+updateShorts()
+matchMedia('(max-width:800px)').addEventListener('change',updateShorts)
+function moveShort(backward){
+ if(shorts.getAnimations().length)return
+ const first=shorts.firstElementChild
+ const step=first.nextElementSibling.offsetLeft-first.offsetLeft
+ if(backward)shorts.prepend(shorts.lastElementChild)
+ const finish=()=>{
+  if(!backward)shorts.append(first)
+  updateShorts()
+  $('.short-status').textContent=shorts.firstElementChild.querySelector('b').textContent
+ }
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return finish()
+ shorts.animate([{transform:'translateX(0)'},{transform:'translateX(-'+step+'px)'}],
+  {duration:270,easing:'ease-out',direction:backward?'reverse':'normal'}).onfinish=finish
+}
+$('.prev-short').onclick=()=>moveShort(true)
+$('.next-short').onclick=()=>moveShort(false)
 let busy=false
 async function vote(i){
  if(busy)return
